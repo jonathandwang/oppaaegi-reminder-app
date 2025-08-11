@@ -7,7 +7,7 @@ require 'logger'
 
 class ReminderBot
   def initialize(token, allowed_channel_id = nil)
-    @bot = Discordrb::Bot.new(token: token)
+    @bot = Discordrb::Commands::CommandBot.new(token: token, prefix: '!')
     @events_file = 'events.json'
     @events = load_events
     @allowed_channel_id = allowed_channel_id
